@@ -1,0 +1,6 @@
+{
+  "name": "CineFlix",
+  "description": "Premium movies and web series streaming platform with seasonal episodes, HTML5 playback, user watchlists, and an admin studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

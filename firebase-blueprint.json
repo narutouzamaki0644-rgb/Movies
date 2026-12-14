@@ -1,0 +1,152 @@
+{
+  "entities": {
+    "Title": {
+      "title": "Title",
+      "description": "A movie or web series entry in the CineFlix streaming catalog.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "type": { "type": "string", "enum": ["movie", "series"] },
+        "tagline": { "type": "string", "maxLength": 240 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "releaseYear": { "type": "integer" },
+        "rating": { "type": "string", "minLength": 1, "maxLength": 16 },
+        "maturityRating": { "type": "string", "minLength": 1, "maxLength": 16 },
+        "duration": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "genres": { "type": "array", "description": "Up to 6 genre labels" },
+        "posterUrl": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "backdropUrl": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "videoUrl": { "type": "string", "maxLength": 2000 },
+        "subtitleUrl": { "type": "string", "maxLength": 2000 },
+        "qualities": { "type": "array", "description": "Supported video quality tiers" },
+        "featured": { "type": "boolean" },
+        "trending": { "type": "boolean" },
+        "recentlyAdded": { "type": "boolean" },
+        "recommended": { "type": "boolean" },
+        "viewCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "title", "type", "description", "releaseYear", "rating",
+        "maturityRating", "duration", "genres", "posterUrl", "backdropUrl",
+        "featured", "trending", "recentlyAdded", "recommended", "viewCount",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "Episode": {
+      "title": "Episode",
+      "description": "A single episode belonging to a web series season.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "seriesId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "seasonNumber": { "type": "integer" },
+        "episodeNumber": { "type": "integer" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "durationMinutes": { "type": "integer" },
+        "thumbnailUrl": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "videoUrl": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "subtitleUrl": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "seriesId", "seasonNumber", "episodeNumber", "title",
+        "description", "durationMinutes", "thumbnailUrl", "videoUrl",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account and role record (PII-isolated to owner and admin).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "photoURL": { "type": "string", "maxLength": 2000 },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role", "status", "createdAt", "updatedAt"]
+    },
+    "AdminMember": {
+      "title": "AdminMember",
+      "description": "Trusted admin membership marker keyed by user UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedAt"]
+    },
+    "WatchlistItem": {
+      "title": "WatchlistItem",
+      "description": "A movie or series saved to a user's My List.",
+      "type": "object",
+      "properties": {
+        "titleId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["titleId", "userId", "addedAt"]
+    },
+    "WatchHistoryItem": {
+      "title": "WatchHistoryItem",
+      "description": "Tracks user playback progress and completed watch history for Continue Watching.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "titleId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "episodeId": { "type": "string", "maxLength": 128 },
+        "seasonNumber": { "type": "integer" },
+        "episodeNumber": { "type": "integer" },
+        "titleName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "episodeTitle": { "type": "string", "maxLength": 160 },
+        "posterUrl": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "mediaType": { "type": "string", "enum": ["movie", "series"] },
+        "progressSeconds": { "type": "number" },
+        "durationSeconds": { "type": "number" },
+        "completed": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "userId", "titleId", "titleName", "posterUrl", "mediaType",
+        "progressSeconds", "durationSeconds", "completed", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/titles/{titleId}": {
+      "schema": { "$ref": "#/entities/Title" },
+      "description": "Publicly readable catalog of movies and web series, writable by admins only."
+    },
+    "/titles/{titleId}/episodes/{episodeId}": {
+      "schema": { "$ref": "#/entities/Episode" },
+      "description": "Episodes belonging to a web series, writable by admins only."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account documents readable only by the owner or an admin."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminMember" },
+      "description": "Role-based access control collection marking verified admin UIDs."
+    },
+    "/users/{userId}/watchlist/{titleId}": {
+      "schema": { "$ref": "#/entities/WatchlistItem" },
+      "description": "User-owned watchlist entries."
+    },
+    "/users/{userId}/history/{historyId}": {
+      "schema": { "$ref": "#/entities/WatchHistoryItem" },
+      "description": "User-owned watch history and continue-watching playback progress."
+    }
+  }
+}
